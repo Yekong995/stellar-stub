@@ -16,9 +16,11 @@
 
 ## 在 Folia 里使用
 
-1. 从仓库的 `releases/` 目录取得 [stellar-stub-0.1.1.zip](releases/stellar-stub-0.1.1.zip)，不必解压。
-2. 在「设置 → 模组」开启模组系统和社区模组，选择「从 ZIP 安装」。本地包未经官方签名，会显示「未验证」，安装或更新后需手动确认启用。
+1. 在 Folia 桌面版（0.8.0 或以上）打开「设置 → 模组」，如有需要，开启社区模组。
+2. 在模组市场搜索「下一站，重逢」，安装已签名的社区模组，并按提示确认启用。
 3. 在「歌词样式 → 歌词动画」选择「下一站，重逢」。模式 ID 仍为 `mod:stellar-stub:reunion`，使用旧脚手架 `main` 的用户需重新选择。
+
+从源码生成本地安装包，请参见[打包与提交](#打包与提交)。
 
 ## 歌词与演出
 
@@ -52,7 +54,7 @@
 - `demo/`：无声样片和示例时间轴。
 - `tests/`：单元测试、离线浏览器检查与发布检查。
 - `docs/`：[设计计划](docs/Folia-星穹铁道歌词动画计划.md) 与 `screenshots/` 演示截图。
-- `releases/`：安装包。ZIP 内保留 `src/` 的目录层级，根层仅含 `mod.json`、`client.mjs` 和 `preview.jpg` 三个文件。
+- `releases/`：本地打包生成的安装包目录，不随源码仓库发布。ZIP 内保留 `src/` 的目录层级，根层仅含 `mod.json`、`client.mjs` 和 `preview.jpg` 三个文件。
 
 ## 30 秒无声样片
 
@@ -87,7 +89,7 @@
 在已安装依赖的 Folia 源码树中，从模组根目录运行：
 
 - `node tests/check-release.mjs --pack`：调用宿主校验器，检查源码目录和封面大小，按 `mod.json` 的 ID 与版本生成本地 ZIP，逐文件核对解压内容。`fflate` 只在开发时使用。
-- `node tests/check-release.mjs`：只核对已有安装包与当前源码，不覆盖文件。更新版本时同步修改清单版本和上方下载链接。
+- `node tests/check-release.mjs`：只核对已有安装包与当前源码，不覆盖文件。更新版本时同步修改清单版本。
 
 市场按提交的**源码目录**收录，而非读取本地 ZIP。按 Folia 的 `docs/folium/contributing.md` 第 6 节，除点开头的文件和目录及 `node_modules` 外，整个目录最多 300 个文件、24 MB，不得含符号链接或 `folium.sig.json`。封面使用 1280×720 的 `preview.jpg`，不超过 1 MB。分类「歌词动画」和许可证在提交表单中填写，不向清单添加自定义字段。
 
